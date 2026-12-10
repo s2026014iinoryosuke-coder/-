@@ -1,0 +1,21 @@
+   };
+  }
+
+  // 音声読み上げ
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+      message + todo.text
+    );
+
+    speech.lang = 'ja-JP';
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+  }
+}
+
+// 1秒ごとにリマインドを確認
+setInterval(checkReminders, 1000);
